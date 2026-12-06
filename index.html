@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusLoop AI | Share. Create. Sustain.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">
+        CampusLoop <span>AI</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#planner">AI Planner</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#tracker">My Borrowings</a>
+        <a href="#features">Features</a>
+        <a href="#eco">Eco Impact</a>
+    </nav>
+
+    <a href="#planner" class="nav-button">Get Started ↗</a>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                ✦ YOUR CAMPUS. ONE SHARING COMMUNITY.
+            </span>
+
+            <h1>
+                Build more.<br>
+                <span>Share more.</span><br>
+                Waste less.
+            </h1>
+
+            <p>
+                Your AI-powered campus resource companion.
+                Discover resources, turn ideas into projects
+                and connect with students who share your vision.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#marketplace" class="primary-btn">
+                    Explore Resources →
+                </a>
+
+                <a href="#planner" class="secondary-btn">
+                    ✨ Try AI Planner
+                </a>
+            </div>
+
+            <div class="hero-note">
+                ♻️ A smarter and more sustainable campus starts here.
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-circle">
+                <div class="visual-icon">↗</div>
+            </div>
+
+            <div class="floating-card">
+                <span>♻️</span>
+                <div>
+                    <strong>Share Resources</strong>
+                    <small>Make every resource count</small>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+
+        <div class="stat-card">
+            <h2>01</h2>
+            <p>AI-powered planning</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>02</h2>
+            <p>Resource sharing</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>03</h2>
+            <p>Student collaboration</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>04</h2>
+            <p>Sustainable campus</p>
+        </div>
+
+    </section>
+
+
+    <!-- AI PLANNER -->
+    <section class="planner-section" id="planner">
+
+        <div class="section-heading">
+            <span>✦ YOUR AI PROJECT COMPANION</span>
+            <h2>Have an idea? Let's build it.</h2>
+            <p>
+                Describe your project and let AI suggest
+                the materials and resources you may need.
+            </p>
+        </div>
+
+        <div class="planner-card">
+
+            <label for="problemInput">
+                Describe your project idea
+            </label>
+
+            <textarea
+                id="problemInput"
+                rows="5"
+                placeholder="Example: I want to build a smart irrigation system for my college garden..."
+            ></textarea>
+
+            <p class="helper-text">
+                ✨ No technical knowledge required. Just describe your idea!
+            </p>
+
+            <button
+                id="generateBtn"
+                class="primary-btn"
+                onclick="generatePlan()"
+            >
+                ✨ Generate My Project Plan →
+            </button>
+
+            <p id="error" class="error-message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI RESULTS -->
+    <section id="results" class="results-section" hidden>
+
+        <div class="section-heading">
+            <span>YOUR AI GENERATED PLAN</span>
+            <h2 id="projectTitle">Your Project</h2>
+            <p id="summary"></p>
+        </div>
+
+        <div id="materials" class="materials-grid"></div>
+
+        <h3>🎯 Resources Matched to Your Project</h3>
+<div id="matches" class="materials-grid"></div>
+
+        <h3>Safety Notes</h3>
+        <ul id="safetyNotes"></ul>
+
+    </section>
+
+
+    <!-- MARKETPLACE -->
+    
+<section class="marketplace-section" id="marketplace">
+
+    <div class="section-heading">
+        <span>✦ CAMPUS RESOURCE EXCHANGE</span>
+        <h2>Discover. Borrow. Share.</h2>
+        <p>
+            Find useful resources shared by students
+            instead of purchasing everything new.
+        </p>
+    </div>
+
+    <div class="marketplace-toolbar">
+
+        <input
+            type="search"
+            id="resourceSearch"
+            placeholder="🔍 Search books, electronics, tools..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="tools">Tools</option>
+            <option value="books">Books</option>
+        </select>
+
+        <button id="listResourceBtn" class="primary-btn">
+            + List a Resource
+        </button>
+
+    </div>
+
+    <form id="resourceForm" class="resource-form" hidden>
+
+        <h3>Share a Resource</h3>
+
+        <label for="resourceName">Resource Name</label>
+        <input id="resourceName" type="text"
+            placeholder="Example: Arduino Starter Kit" required>
+
+        <label for="resourceCategory">Category</label>
+        <select id="resourceCategory" required>
+            <option value="">Choose category</option>
+            <option value="electronics">Electronics</option>
+            <option value="tools">Tools</option>
+            <option value="books">Books</option>
+        </select>
+
+        <label for="resourceDescription">Description</label>
+        <textarea id="resourceDescription" rows="3"
+            placeholder="Describe your resource..." required></textarea>
+
+        <div class="form-buttons">
+            <button type="submit" class="primary-btn">
+                Add Resource
+            </button>
+
+            <button type="button" id="cancelResourceBtn"
+                class="cancel-btn">
+                Cancel
+            </button>
+        </div>
+
+        <p id="resourceMessage"></p>
+
+    </form>
+
+    <div id="marketplaceGrid" class="marketplace-grid">
+
+        <article class="resource-card"
+            data-category="electronics"
+            data-name="arduino starter kit">
+
+            <div class="resource-icon">💻</div>
+            <span class="resource-category">Electronics</span>
+            <h3>Arduino Starter Kit</h3>
+            <p>Useful for electronics and IoT projects.</p>
+            <span class="resource-status">Example listing</span>
+
+            <button class="resource-details-btn"
+                data-name="Arduino Starter Kit"
+                data-description="A starter kit for learning electronics and building educational IoT prototypes.">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="resource-card"
+            data-category="tools"
+            data-name="tool kit">
+
+            <div class="resource-icon">🔧</div>
+            <span class="resource-category">Tools</span>
+            <h3>Tool Kit</h3>
+            <p>Useful for assembling student prototypes.</p>
+            <span class="resource-status">Example listing</span>
+
+            <button class="resource-details-btn"
+                data-name="Tool Kit"
+                data-description="A general-purpose toolkit for student project assembly.">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="resource-card"
+            data-category="books"
+            data-name="engineering books">
+
+            <div class="resource-icon">📚</div>
+            <span class="resource-category">Books</span>
+            <h3>Engineering Books</h3>
+            <p>Study material for fellow students.</p>
+            <span class="resource-status">Example listing</span>
+
+            <button class="resource-details-btn"
+                data-name="Engineering Books"
+                data-description="Reference books and study material for engineering students.">
+                View Details →
+            </button>
+
+        </article>
+
+    </div>
+
+    <p id="noResources" hidden>
+        No resources found. Try another search or category.
+    </p>
+
+    <p class="demo-note">
+        Initial listings are illustrative examples.
+        Student-submitted listings are local demo entries.
+    </p>
+
+</section>
+
+<!-- BORROW & RETURN TRACKER -->
+
+<section class="tracker-section" id="tracker">
+
+    <div class="section-heading">
+        <span>✦ STUDENT RESOURCE TRACKER</span>
+        <h2>Borrow. Use. Return.</h2>
+        <p>
+            Keep track of your resource requests
+            and borrowing activity in one place.
+        </p>
+    </div>
+
+    <div class="tracker-stats">
+
+        <div class="tracker-stat">
+            <span>📦</span>
+            <h3 id="activeCount">2</h3>
+            <p>Active Borrowings</p>
+        </div>
+
+        <div class="tracker-stat">
+            <span>⏳</span>
+            <h3 id="pendingCount">1</h3>
+            <p>Pending Requests</p>
+        </div>
+
+        <div class="tracker-stat">
+            <span>✓</span>
+            <h3 id="returnedCount">1</h3>
+            <p>Returned Items</p>
+        </div>
+
+    </div>
+
+    <div class="tracker-panel">
+
+        <div class="tracker-heading">
+            <div>
+                <h3>My Borrowing Activity</h3>
+                <p>Manage your resource requests</p>
+            </div>
+
+            <span class="demo-label">DEMO ACCOUNT</span>
+        </div>
+
+        <div class="tracker-table">
+
+            <div class="tracker-row tracker-header">
+                <span>Resource</span>
+                <span>Request Date</span>
+                <span>Status</span>
+                <span>Action</span>
+            </div>
+
+            <div id="borrowList">
+
+                <div class="tracker-row">
+                    <span>💻 Arduino Kit</span>
+                    <span>06 Dec 2026</span>
+                    <span class="status-badge approved">Approved</span>
+                    <button class="return-btn" data-resource="Arduino Kit">
+                        Mark Returned
+                    </button>
+                </div>
+
+                <div class="tracker-row">
+                    <span>📚 Engineering Book</span>
+                    <span>05 Dec 2026</span>
+                    <span class="status-badge pending">Pending</span>
+                    <span>Awaiting approval</span>
+                </div>
+
+                <div class="tracker-row">
+                    <span>🔧 Tool Kit</span>
+                    <span>02 Dec 2026</span>
+                    <span class="status-badge returned">Returned</span>
+                    <span>Completed</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="trackerMessage"></p>
+
+    </div>
+
+</section>
+
+
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <span>✦ EVERYTHING IN ONE PLACE</span>
+            <h2>More than a marketplace.</h2>
+            <p>
+                A connected campus ecosystem designed
+                to make student collaboration easier.
+            </p>
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>AI Smart Listing</h3>
+                <p>Generate clear resource descriptions for your listings.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Smart Matching</h3>
+                <p>Find resources relevant to your project requirements.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Borrow & Return</h3>
+                <p>Keep track of shared resources and borrowing requests.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Eco Rewards</h3>
+                <p>Celebrate responsible sharing and reuse.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Campus Community</h3>
+                <p>Connect, collaborate and exchange ideas with students.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Student Assistant</h3>
+                <p>Get help navigating the CampusLoop platform.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ECO IMPACT -->
+    <section class="eco-section" id="eco">
+
+        <div class="eco-content">
+            <span>✦ OUR SHARED MISSION</span>
+
+            <h2>
+                Small actions.<br>
+                <span>Big impact.</span>
+            </h2>
+
+            <p>
+                Every resource shared is an opportunity
+                to reduce waste, save money and build
+                a more collaborative campus.
+            </p>
+
+            <a href="#marketplace" class="eco-button">
+                Start Sharing →
+            </a>
+        </div>
+
+        <div class="eco-visual">
+            <div class="eco-leaf">🌿</div>
+            <p>Share Resources.</p>
+            <p>Connect Students.</p>
+            <p>Build Sustainability.</p>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div>
+        <a href="#home" class="logo footer-logo">
+            CampusLoop <span>AI</span>
+        </a>
+
+        <p>Share Resources. Connect Students. Create Impact.</p>
+    </div>
+
+    <p>© 2026 CampusLoop AI. Built for a sustainable campus.</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
